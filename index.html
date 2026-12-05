@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ungli: slice fruit with your finger</title>
+  <meta name="description" content="A hand-tracking game built for an AI course. Your webcam finds your index finger and you slice fruit in the air.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ungli</h1>
+      <p>Slice the fruit with your index finger. Your webcam tracks your hand, so there is no mouse and no keyboard. Stay clear of the bombs.</p>
+    </header>
+
+    <div class="stage">
+      <video id="cam" playsinline muted></video>
+      <canvas id="stage" aria-label="Game area showing your camera feed"></canvas>
+    </div>
+
+    <div class="bar">
+      <div class="stat"><span id="score">0</span> sliced</div>
+      <div class="stat"><span id="lives">3</span> lives left</div>
+      <div class="stat"><span id="best">0</span> best</div>
+      <button id="start" type="button">Start</button>
+    </div>
+    <p id="msg" role="status">The camera stays on your device. Nothing is uploaded.</p>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <p>Every camera frame goes to a hand landmark model (MediaPipe). It returns 21 points on your hand, each with an x and y position. Point 8 is the tip of the index finger, and that is the blade.</p>
+      <p>The game compares where the fingertip was a moment ago with where it is now. If that short line passes through a fruit and the finger is moving fast enough, the fruit is sliced. A slow finger just resting on a fruit does nothing.</p>
+      <p>The model runs inside your browser. The game has no server, no database and no outside API. The only thing it saves is your best score, in your own browser.</p>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
