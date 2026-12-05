@@ -1,24 +1,14 @@
-# game
+# HandsOn
 
-A hand-tracking game for my AI course. The webcam finds my index finger (MediaPipe Hand Landmarker, 21 points per hand) and I slice fruit in the air.
+Play with your hands. A webcam game built for an AI course using the MediaPipe Hand Landmarker (21 points per hand).
 
-## Run it on your computer
-Camera access needs `localhost` or https. In this folder run:
+- Fruit slice: swipe your index finger through the fruit
+- Air draw: pinch thumb and index finger to draw in the air
+- Options: difficulty, mirror, hand skeleton, sound
 
-    python -m http.server 8000
+Edit the footer in index.html and put your own name there.
 
-then open http://localhost:8000
-
-## Push to GitHub
-    git init
-    git add .
-    git commit -m "Ungli: first version"
-    git branch -M main
-    git remote add origin https://github.com/YOUR-USERNAME/ungli.git
-    git push -u origin main
-
-## Deploy on Vercel
-1. On vercel.com choose Add New > Project and import the GitHub repo.
-2. Framework preset: Other. Leave build settings empty and press Deploy.
-3. Project Settings > Domains > add your Spaceship domain. Vercel shows the exact DNS records.
-4. In Spaceship open the domain's DNS settings and add those records (usually an A record for the root and a CNAME for www).
+## Put it online
+1. GitHub: New repository, upload these 4 files with "uploading an existing file", then Commit changes.
+2. Vercel: Add New > Project > import the repo, framework preset Other, Deploy.
+3. Vercel: Settings > Domains > add your Spaceship domain and copy the DNS records it shows into Spaceship's DNS settings.
