@@ -1,4 +1,4 @@
-# Ungli
+# game
 
 A hand-tracking game for my AI course. The webcam finds my index finger (MediaPipe Hand Landmarker, 21 points per hand) and I slice fruit in the air.
 
